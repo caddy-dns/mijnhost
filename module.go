@@ -6,7 +6,7 @@ import (
 	"github.com/caddyserver/caddy/v2"
 	"github.com/caddyserver/caddy/v2/caddyconfig/caddyfile"
 	"github.com/libdns/mijnhost"
-	"github.com/pbergman/provider"
+	"github.com/pbergman/http-client-utils"
 	"go.uber.org/zap"
 )
 
@@ -71,7 +71,7 @@ func (p *Provider) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 				if d.NextArg() {
 
 					if val, err := strconv.Atoi(d.Val()); err == nil && (val > 0 && val < 4) {
-						p.Provider.DebugLevel = provider.OutputLevel(val)
+						p.Provider.DebugLevel = clientutils.OutputLevel(val)
 					}
 				}
 
