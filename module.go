@@ -39,10 +39,11 @@ func (p *Provider) Provision(ctx caddy.Context) error {
 
 // UnmarshalCaddyfile sets up the DNS provider from Caddyfile tokens. Syntax:
 //
-//	mijnhost [<api_key>] {
-//	    api_key			<api_key>
-//		debug_level 	<debug level for client 0, 1, 2 or 3>
-//	}
+//		mijnhost [<api_key>] {
+//		    api_key			<api_key>
+//			debug_level 	<debug level for client 0, 1, 2 or 3>
+//	     client_flags    <...>
+//		}
 func (p *Provider) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 	for d.Next() {
 
@@ -72,6 +73,19 @@ func (p *Provider) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 
 					if val, err := strconv.Atoi(d.Val()); err == nil && (val > 0 && val < 4) {
 						p.Provider.DebugLevel = clientutils.OutputLevel(val)
+					}
+				}
+
+				if d.NextArg() {
+					return d.ArgErr()
+				}
+
+			case "client_flags":
+
+				if d.NextArg() {
+
+					if val, err := strconv.Atoi(d.Val()); err == nil {
+						p.Provider.ClientFlags = int32(val)
 					}
 				}
 
